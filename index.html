@@ -440,7 +440,7 @@ input[type=range]{width:100%;accent-color:var(--cyan);height:28px}
   <div class="modal full" id="settings">
     <div class="sheet">
       <div class="shead"><button class="iconbtn" id="stBack" aria-label="Back">&lsaquo;</button><h2 data-i="st.title">SETTINGS</h2><span style="width:44px"></span></div>
-      <div class="ver">Dhaka Rider v1.2.4</div>
+      <div class="ver">Dhaka Rider v1.2.5</div>
       <div class="scroll" style="background:none">
         <div class="panel"><h3 data-i="st.sound">SOUND</h3>
           <div class="prow"><span data-i="st.music">Music</span><button class="tg" id="tgMusic" aria-label="Music"></button></div>
@@ -1111,6 +1111,7 @@ function curCar(){
 /* ---------- sound (WebAudio, starts after the first tap) ---------- */
 let AC=null,eng=null,musicT=null,mus=null;
 function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){AC=null}}if(AC&&AC.state==='suspended')AC.resume();return AC}
+window.__ac=ac;
 function tone(f,t0,dur,type,vol,fEnd,dest){
   const A=ac();if(!A||!S.sfx&&!dest)return;
   const o=A.createOscillator(),g=A.createGain(),tt=A.currentTime+t0;
@@ -1130,12 +1131,12 @@ const HORNS={
   deep:()=>{tone(150,0,.5,'sawtooth',.14);tone(190,0,.5,'sawtooth',.12)},
   double:()=>{for(const d of [0,.22]){tone(520,d,.16,'square',.1);tone(660,d,.16,'square',.09)}}
 };
-const horn=()=>{if(window.realHorn&&window.realHorn(S.sfx,ac()))return;(HORNS[S.horn]||HORNS.classic)()};
+const horn=()=>{if(window.realHorn&&window.realHorn(S.sfx,AC))return;(HORNS[S.horn]||HORNS.classic)()};
 const ting=()=>{tone(1318,0,.16,'sine',.22);tone(1760,.13,.32,'sine',.22);tone(1318,.34,.16,'sine',.18);tone(1760,.47,.32,'sine',.18)};
 function vib(ms){if(S.vib&&navigator.vibrate){try{navigator.vibrate(ms)}catch(e){}}}
-const dhum=()=>{if(window.realCrash&&window.realCrash(S.sfx,ac())){vib(120);return}noise(.35,.9);tone(110,0,.4,'sine',.6,38);vib(120)};
+const dhum=()=>{if(window.realCrash&&window.realCrash(S.sfx,AC)){vib(120);return}noise(.35,.9);tone(110,0,.4,'sine',.6,38);vib(120)};
 function engine(on,v,vmax){
-  if(window.realEngine&&window.realEngine(on,v,vmax,S.sfx,ac()))return;
+  if(window.realEngine&&window.realEngine(on,v,vmax,S.sfx,AC))return;
   const A=AC;if(!A)return;
   if(!on||!S.sfx){if(eng){try{eng.o.stop()}catch(e){}eng=null}return}
   if(!eng){const o=A.createOscillator(),g=A.createGain();o.type='sawtooth';g.gain.value=.008;o.connect(g).connect(A.destination);o.start();eng={o,g}}
@@ -5138,9 +5139,9 @@ function update(dt){
   G.time+=dt;G.pz=G.z;G.crashCd=Math.max(0,G.crashCd-dt);G.shake=Math.max(0,G.shake-dt*2);
   // speed
   const lim=rev?7:vmax;
-  if(inp.gas&&!G._gasOn){G._gasOn=1;if(window.realRevOne)window.realRevOne(S.sfx,ac())}
+  if(inp.gas&&!G._gasOn){G._gasOn=1;try{if(window.realRevOne)window.realRevOne(S.sfx,window.__ac&&window.__ac())}catch(e){}}
   if(!inp.gas)G._gasOn=0;
-  if(inp.brk&&!G._brkOn){G._brkOn=1;if(window.realBrake)window.realBrake(S.sfx,ac())}
+  if(inp.brk&&!G._brkOn){G._brkOn=1;try{if(window.realBrake)window.realBrake(S.sfx,window.__ac&&window.__ac())}catch(e){}}
   if(!inp.brk)G._brkOn=0;
   if(inp.gas)G.v+=(rev?3.2:car.acc/3.6)*dt*(1-.9*Math.pow(G.v/lim,2));else G.v-=(2.2+G.v*.018)*dt;
   if(inp.brk)G.v-=32*car.brake*dt;
