@@ -1136,7 +1136,7 @@ const ting=()=>{tone(1318,0,.16,'sine',.22);tone(1760,.13,.32,'sine',.22);tone(1
 function vib(ms){if(S.vib&&navigator.vibrate){try{navigator.vibrate(ms)}catch(e){}}}
 const dhum=()=>{if(window.realCrash&&window.realCrash(S.sfx,AC)){vib(120);return}noise(.35,.9);tone(110,0,.4,'sine',.6,38);vib(120)};
 function engine(on,v,vmax){
-  if(window.realEngine&&window.realEngine(on,v,vmax,S.sfx,AC))return;
+  if(window.realEngine&&window.realEngine(on,v,vmax,S.sfx,AC)){if(eng){try{eng.o.stop()}catch(e){}eng=null}return}
   const A=AC;if(!A)return;
   if(!on||!S.sfx){if(eng){try{eng.o.stop()}catch(e){}eng=null}return}
   if(!eng){const o=A.createOscillator(),g=A.createGain();o.type='sawtooth';g.gain.value=.008;o.connect(g).connect(A.destination);o.start();eng={o,g}}
