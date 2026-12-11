@@ -263,6 +263,24 @@ input[type=range]{width:100%;accent-color:var(--cyan);height:28px}
  #custom .row{position:absolute;left:71.9%;top:90%;width:25.7%;height:7%;margin:0;display:grid;grid-template-columns:40% 1fr;gap:1.2%}
  #custom .row .btn{height:100%;padding:0;font-size:clamp(9px,1.2vw,16px)}
 }
+/* 16:9 stage: whole game fits in one 16:9 box (landscape), no scroll on menus */
+@media (orientation:landscape){
+html{background:#000}
+#app{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100vw,calc(100vh*16/9));height:min(100vh,calc(100vw*9/16));container-type:size}
+#mapsel .scroll{overflow:hidden;padding:clamp(6px,2.2cqh,14px);gap:clamp(4px,1.8cqh,12px);justify-content:flex-start}
+#mapsel .head{padding:clamp(4px,1.6cqh,10px) 12px}
+#mapsel .head h2{font-size:clamp(14px,4.2cqh,28px);margin:0}
+#mapsel .mapimg{width:auto;max-width:100%;height:min(37cqh,300px);aspect-ratio:1000/667}
+#mapsel .modes{grid-template-columns:repeat(3,1fr);gap:clamp(4px,1.2cqh,10px);max-width:100%}
+#mapsel .places{grid-template-columns:repeat(3,1fr);gap:clamp(4px,1.2cqh,10px);max-width:100%}
+#mapsel .mode,#mapsel .place{padding:clamp(4px,1.4cqh,10px) clamp(6px,1.2cqh,12px)}
+#mapsel .mode b,#mapsel .place b{font-size:clamp(11px,3.4cqh,18px)}
+#mapsel .mode small,#mapsel .place small{font-size:clamp(9px,2.4cqh,13px);line-height:1.25}
+#mapsel .place em{font-size:clamp(9px,2.2cqh,12px)}
+#mapsel .row{padding:0;margin:0}
+#mapsel .row .btn{padding:clamp(4px,1.2cqh,10px) clamp(14px,3cqw,30px);font-size:clamp(11px,3.2cqh,18px)}
+#mapsel .rot{display:none!important}
+}
 </style>
 
 <div id="app">
@@ -442,7 +460,7 @@ input[type=range]{width:100%;accent-color:var(--cyan);height:28px}
   <div class="modal full" id="settings">
     <div class="sheet">
       <div class="shead"><button class="iconbtn" id="stBack" aria-label="Back">&lsaquo;</button><h2 data-i="st.title">SETTINGS</h2><span style="width:44px"></span></div>
-      <div class="ver">Dhaka Rider v1.2.15</div>
+      <div class="ver">Dhaka Rider v1.2.16</div>
       <div class="scroll" style="background:none">
         <div class="panel"><h3 data-i="st.sound">SOUND</h3>
           <div class="prow"><span data-i="st.music">Music</span><button class="tg" id="tgMusic" aria-label="Music"></button></div>
