@@ -380,6 +380,21 @@ html{background:#000}
  #custom .gs .st,#custom .gs .row{font-size:clamp(8px,2.2cqh,12px)}
  #custom .gs .mid{gap:clamp(3px,1cqh,8px)}
 }
+
+/* v1.2.21: mode screen photo bigger, garage settings layout */
+@media (orientation:landscape){
+ #plMirpur{cursor:pointer}
+ #mapsel .mapimg{height:min(46cqh,380px)}
+ #custom .scroll::before{display:none}
+ #custom .gs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:"perf photo cust" "color color color";align-items:start;gap:clamp(4px,1.4cqh,10px);max-width:none}
+ #custom .gs>.panel:first-child{grid-area:color}
+ #custom .gs>.panel:last-child{grid-area:cust}
+ #custom .gs>.mid{display:contents}
+ #custom .gs .gprev{grid-area:photo;display:flex;justify-content:center;align-items:center;min-width:0}
+ #custom .gs .gprev canvas{height:clamp(80px,34cqh,240px);width:auto;max-width:100%;aspect-ratio:auto}
+ #custom .gs>.mid>.panel{grid-area:perf}
+ #custom .swgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
 </style>
 
 <div id="app">
@@ -407,7 +422,7 @@ html{background:#000}
         <button class="mode" data-mode="free"><b data-i="mode.free">Free Roam</b><small data-i="mode.free.d">No timer, no missions. Just drive Mirpur 10.</small></button>
       </div>
       <div class="places">
-        <div class="place"><b>Mirpur 10</b><small data-i="map.mirpur">Gol Chottor, metro station, BRTC, CNG, rickshaw, bikes, signals</small><em data-i="map.ready">Ready</em></div>
+        <div class="place" id="plMirpur" role="button" tabindex="0"><b>Mirpur 10</b><small data-i="map.mirpur">Gol Chottor, metro station, BRTC, CNG, rickshaw, bikes, signals</small><em data-i="map.ready">Ready</em></div>
         <div class="place lock"><b>Uttara</b><small data-i="map.uttara">Wide roads, fast traffic</small><em data-i="map.soon">Coming soon</em></div>
         <div class="place lock"><b>Banani</b><small data-i="map.banani">Rich passengers, big tips</small><em data-i="map.soon">Coming soon</em></div>
       </div>
@@ -560,7 +575,7 @@ html{background:#000}
   <div class="modal full" id="settings">
     <div class="sheet">
       <div class="shead"><button class="iconbtn" id="stBack" aria-label="Back">&lsaquo;</button><h2 data-i="st.title">SETTINGS</h2><span style="width:44px"></span></div>
-      <div class="ver">Dhaka Rider v1.2.20</div>
+      <div class="ver">Dhaka Rider v1.2.21</div>
       <div class="scroll" style="background:none">
         <div class="panel"><h3 data-i="st.sound">SOUND</h3>
           <div class="prow"><span data-i="st.music">Music</span><button class="tg" id="tgMusic" aria-label="Music"></button></div>
@@ -9605,6 +9620,8 @@ three/build/three.module.js:
    * SPDX-License-Identifier: MIT
    *)
 */
+
+;(function(){var e=document.getElementById('plMirpur');function go(){var b=document.getElementById('startMirpur');if(b)b.click()}if(e){e.addEventListener('click',go);e.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' ')go()})}})();
 
 </script>
 <script>
