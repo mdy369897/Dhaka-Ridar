@@ -361,6 +361,25 @@ html{background:#000}
  #custom .cStage{width:min(100cqw,calc(100cqh*1920/920));aspect-ratio:1920/920}
  #garage .car canvas{max-height:22cqh}
 }
+
+/* v1.2.20: tighter garage cards and settings so everything fits the 16:9 box */
+@media (orientation:landscape){
+ #garage .scroll{padding:clamp(3px,1cqh,8px)}
+ #garage .cars{gap:clamp(3px,1cqh,8px)}
+ #garage .car{padding:clamp(3px,1cqh,8px);border-radius:12px}
+ #garage .car canvas{max-height:19cqh;border-radius:10px}
+ #garage .car h3{font-size:clamp(.6rem,2.8cqh,.95rem)}
+ #garage .car .model{font-size:clamp(.5rem,2cqh,.72rem)}
+ #garage .car .btn{font-size:clamp(.55rem,2.4cqh,.8rem);padding:clamp(1px,.6cqh,4px) 4px}
+ #custom .scroll::before{height:18cqh;margin:0 0 .6cqh}
+ #custom .gs{font-size:clamp(8px,2.2cqh,12px)}
+ #custom .gs .panel{padding:clamp(4px,1.2cqh,10px);border-radius:12px}
+ #custom .gs .panel h3{font-size:clamp(.6rem,2.8cqh,.9rem)}
+ #custom .sw{height:clamp(24px,8.5cqh,44px);font-size:clamp(8px,2.4cqh,12px);padding:2px 6px;border-radius:10px}
+ #custom .gs button{font-size:clamp(.6rem,2.4cqh,.9rem);padding:clamp(2px,.8cqh,6px) 6px}
+ #custom .gs .st,#custom .gs .row{font-size:clamp(8px,2.2cqh,12px)}
+ #custom .gs .mid{gap:clamp(3px,1cqh,8px)}
+}
 </style>
 
 <div id="app">
@@ -541,7 +560,7 @@ html{background:#000}
   <div class="modal full" id="settings">
     <div class="sheet">
       <div class="shead"><button class="iconbtn" id="stBack" aria-label="Back">&lsaquo;</button><h2 data-i="st.title">SETTINGS</h2><span style="width:44px"></span></div>
-      <div class="ver">Dhaka Rider v1.2.18</div>
+      <div class="ver">Dhaka Rider v1.2.20</div>
       <div class="scroll" style="background:none">
         <div class="panel"><h3 data-i="st.sound">SOUND</h3>
           <div class="prow"><span data-i="st.music">Music</span><button class="tg" id="tgMusic" aria-label="Music"></button></div>
@@ -556,7 +575,7 @@ html{background:#000}
           <div class="prow" style="flex-direction:column;align-items:stretch;gap:2px"><div style="display:flex;justify-content:space-between"><span data-i="st.sens">Steering Sensitivity</span><b id="sensVal" style="font-family:var(--num);color:var(--cyan)">70%</b></div><input type="range" id="sens" min="30" max="100" step="5" aria-label="Steering sensitivity"></div>
         </div>
         <div class="panel"><h3 data-i="st.name">PLAYER</h3><div class="prow"><input id="stName" maxlength="14" placeholder="Player" autocomplete="off" style="width:100%;background:#0b1530;border:2px solid var(--line);border-radius:10px;color:#fff;font:700 1rem var(--display);padding:10px 12px"></div></div>
-        <div class="panel"><h3 data-i="st.cam">CAMERA</h3><div class="seg" id="segCam"><button data-v="top" data-i="cam.top">Top view</button><button data-v="chase" data-i="cam.chase">Chase view</button><button data-v="cockpit" data-i="cam.cockpit">In car view</button></div></div>
+        <div class="panel"><h3 data-i="st.cam">CAMERA</h3><div class="seg" id="segCam"><button data-v="chase" data-i="cam.chase">Chase view</button><button data-v="cockpit" data-i="cam.cockpit">In car view</button></div></div>
         <div class="panel"><h3 data-i="st.lang">LANGUAGE</h3>
           <div class="seg" id="segLang"><button data-v="bn">Bangla</button><button data-v="en">English</button></div>
         </div>
@@ -1124,6 +1143,7 @@ const store={
   set(k,v){try{localStorage.setItem('dr_'+k,JSON.stringify(v))}catch(e){}}
 };
 const S=Object.assign({name:'Player',cam:'chase',music:true,sfx:true,vib:true,gfx:'high',sens:70,lang:'en',leds:true,horn:'classic'},store.get('settings',{}));
+if(S.cam==='top')S.cam='chase';
 if(store.get('mute',false)&&store.get('settings',null)==null)S.sfx=false;
 const saveS=()=>store.set('settings',S);
 
@@ -5114,7 +5134,7 @@ function hold(sel,k){
 }
 hold('#bL','l');hold('#bR','r');hold('#bGas','gas');hold('#bBrake','brk');
 $('#bHorn').addEventListener('pointerdown',e=>{e.preventDefault();D.ac();doHorn()});
-const CAMS=['chase','top','cockpit'];
+const CAMS=['chase','cockpit'];
 function toggleCam(){D.S.cam=CAMS[(CAMS.indexOf(D.S.cam)+1)%CAMS.length];D.saveS();if(G)toast(t('cam.'+D.S.cam))}
 $('#bCam').addEventListener('pointerdown',e=>{e.preventDefault();D.ac();toggleCam()});
 $('#bRev').addEventListener('pointerdown',e=>{e.preventDefault();D.ac();toggleGear()});
@@ -5428,7 +5448,7 @@ function render(){
     carStyle:G.car.style,carColor:G.car.color,carW:G.car.w,carH:G.car.h,carKey:G.car.id+'|'+G.car.style+'|'+G.car.color,carTint:ART.colorHex(G.car.colorKey)});
 }
 function render2d(){
-  if(D.S.cam==='top'){renderTop();return}
+  
   const lookC=CURVE(G.z+40);bendK+=(lookC-bendK)*.08;camX=G.x*.75;
   ctx.save();
   if(G.shake>0)ctx.translate((Math.random()-.5)*G.shake*14,(Math.random()-.5)*G.shake*10);
